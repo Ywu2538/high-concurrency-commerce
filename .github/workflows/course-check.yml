@@ -1,0 +1,129 @@
+name: SuperUnknown Course Pipeline Check (High-Concurrency Commerce)
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-integrity:
+    name: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Verify learner .su-verify code format
+        run: |
+          if [ ! -f .su-verify ]; then
+            echo "::error::Missing .su-verify file in repository root."
+            exit 1
+          fi
+          CODE=$(tr -d '[:space:]' < .su-verify)
+          if ! echo "$CODE" | grep -Eq '^SU-[2-9A-HJ-NP-Z]{6}$'; then
+            echo "::error::Invalid .su-verify code format: $CODE"
+            exit 1
+          fi
+      - name: Verify checks/ anti-tamper manifest
+        run: node checks/verify.mjs --check-integrity
+
+  check-01-prd:
+    name: check-01-prd
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-prd
+
+  check-02a-ui-design:
+    name: check-02a-ui-design
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-ui-design
+
+  check-02b-contract:
+    name: check-02b-contract
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-contract-er
+
+  check-03a-be-boot:
+    name: check-03a-be-boot
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-be-bootstrap
+
+  check-03b-fe-boot:
+    name: check-03b-fe-boot
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-fe-bootstrap
+
+  check-04a-stock:
+    name: check-04a-stock
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-stock-lock
+
+  check-04b-order-pay:
+    name: check-04b-order-pay
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-order-pay
+
+  check-04c-console:
+    name: check-04c-console
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-console-app
+
+  check-05-eval:
+    name: check-05-eval
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-stress-reconcile-eval
+
+  check-06-release:
+    name: check-06-release
+    needs: verify-integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node checks/verify.mjs commerce-docker-release

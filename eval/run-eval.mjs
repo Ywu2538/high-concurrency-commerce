@@ -1,0 +1,2 @@
+// TODO_STARTER_PLACEHOLDER
+process.exit(1);

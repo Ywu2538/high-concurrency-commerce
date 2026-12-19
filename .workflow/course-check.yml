@@ -1,0 +1,75 @@
+version: '1.0'
+name: course-check
+displayName: SuperUnknown Course Pipeline Check (High-Concurrency Commerce)
+triggers:
+  trigger: auto
+  push:
+    branches:
+      include:
+        - '.*'
+stages:
+  - name: integrity
+    displayName: Integrity
+    strategy: naturally
+    steps:
+      - step: build@nodejs
+        name: verify-integrity
+        displayName: verify-integrity
+        nodeVersion: 22.14.0
+        commands:
+          - test -f .su-verify && tr -d '[:space:]' < .su-verify | grep -Eq '^SU-[2-9A-HJ-NP-Z]{6}$'
+          - node checks/verify.mjs --check-integrity
+  - name: checks
+    displayName: Module Checks
+    strategy: naturally
+    steps:
+      - step: build@nodejs
+        name: check-01-prd
+        displayName: check-01-prd
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-prd]
+      - step: build@nodejs
+        name: check-02a-ui-design
+        displayName: check-02a-ui-design
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-ui-design]
+      - step: build@nodejs
+        name: check-02b-contract
+        displayName: check-02b-contract
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-contract-er]
+      - step: build@nodejs
+        name: check-03a-be-boot
+        displayName: check-03a-be-boot
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-be-bootstrap]
+      - step: build@nodejs
+        name: check-03b-fe-boot
+        displayName: check-03b-fe-boot
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-fe-bootstrap]
+      - step: build@nodejs
+        name: check-04a-stock
+        displayName: check-04a-stock
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-stock-lock]
+      - step: build@nodejs
+        name: check-04b-order-pay
+        displayName: check-04b-order-pay
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-order-pay]
+      - step: build@nodejs
+        name: check-04c-console
+        displayName: check-04c-console
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-console-app]
+      - step: build@nodejs
+        name: check-05-eval
+        displayName: check-05-eval
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-stress-reconcile-eval]
+      - step: build@nodejs
+        name: check-06-release
+        displayName: check-06-release
+        nodeVersion: 22.14.0
+        commands: [node checks/verify.mjs commerce-docker-release]

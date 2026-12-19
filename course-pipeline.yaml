@@ -1,0 +1,36 @@
+schemaVersion: 1
+slug: high-concurrency-commerce
+title: 高并发电商秒杀、SKU 防超卖与支付幂等对账系统
+benchmark: mall (85k+★) / Medusa (37k+★)
+ciWorkflow: course-check.yml
+modules:
+  - id: commerce-prd
+    ciJob: check-01-prd
+    needs: []
+  - id: commerce-ui-design
+    ciJob: check-02a-ui-design
+    needs: [commerce-prd]
+  - id: commerce-contract-er
+    ciJob: check-02b-contract
+    needs: [commerce-prd]
+  - id: commerce-be-bootstrap
+    ciJob: check-03a-be-boot
+    needs: [commerce-contract-er]
+  - id: commerce-fe-bootstrap
+    ciJob: check-03b-fe-boot
+    needs: [commerce-ui-design]
+  - id: commerce-stock-lock
+    ciJob: check-04a-stock
+    needs: [commerce-be-bootstrap]
+  - id: commerce-order-pay
+    ciJob: check-04b-order-pay
+    needs: [commerce-be-bootstrap, commerce-stock-lock]
+  - id: commerce-console-app
+    ciJob: check-04c-console
+    needs: [commerce-fe-bootstrap, commerce-be-bootstrap]
+  - id: commerce-stress-reconcile-eval
+    ciJob: check-05-eval
+    needs: [commerce-order-pay, commerce-console-app]
+  - id: commerce-docker-release
+    ciJob: check-06-release
+    needs: [commerce-stress-reconcile-eval]
