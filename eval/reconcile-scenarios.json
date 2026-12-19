@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "id": "S01",
+    "name": "标准单笔锁库并合法验签成交",
+    "kind": "pay_ok",
+    "expected": "PAID"
+  },
+  {
+    "id": "S02",
+    "name": "相同 Idempotency-Key 重复下单返回原单号",
+    "kind": "idem_replay",
+    "expected": "REPLAY_OK"
+  },
+  {
+    "id": "S03",
+    "name": "相同 Idempotency-Key 篡改数量拦截 409",
+    "kind": "idem_conflict",
+    "expected": "IDEMPOTENCY_CONFLICT"
+  },
+  {
+    "id": "S04",
+    "name": "超出单用户限购拦截 409 LIMIT_EXCEEDED",
+    "kind": "limit_exceeded",
+    "expected": "LIMIT_EXCEEDED"
+  },
+  {
+    "id": "S05",
+    "name": "50 并发抢 10 件零超卖库存守恒",
+    "kind": "stress_50",
+    "expected": "ZERO_OVERSELL"
+  },
+  {
+    "id": "S06",
+    "name": "未到期订单扫描不被误关",
+    "kind": "sweep_early",
+    "expected": "STILL_PENDING"
+  },
+  {
+    "id": "S07",
+    "name": "超时 15 分钟自动关单并全额释放 locked",
+    "kind": "sweep_expired",
+    "expected": "CLOSED_TIMEOUT"
+  },
+  {
+    "id": "S08",
+    "name": "伪造 HMAC-SHA256 回调拦截 401",
+    "kind": "forged_sig",
+    "expected": "INVALID_SIGNATURE"
+  },
+  {
+    "id": "S09",
+    "name": "相同 channelTxId 重复回调幂等忽略",
+    "kind": "dup_callback",
+    "expected": "DUPLICATE_IGNORED"
+  },
+  {
+    "id": "S10",
+    "name": "已超时关单收到延迟支付拦截防错卖",
+    "kind": "late_pay_closed",
+    "expected": "ORDER_ALREADY_CLOSED"
+  },
+  {
+    "id": "S11",
+    "name": "日终对账识别单边掉单 MISSING_LOCAL_PAID 并自动补单",
+    "kind": "reconcile_heal",
+    "expected": "HEALED"
+  },
+  {
+    "id": "S12",
+    "name": "日终对账识别金额不一致 AMOUNT_MISMATCH",
+    "kind": "reconcile_mismatch",
+    "expected": "AMOUNT_MISMATCH"
+  }
+]

@@ -1,2 +1,60 @@
-# TODO_STARTER_PLACEHOLDER
 openapi: 3.1.0
+info:
+  title: MallPulse High-Concurrency Commerce API
+  version: 1.0.0
+paths:
+  /api/health:
+    get:
+      summary: Service health probe
+      responses:
+        '200': { description: OK }
+  /api/skus:
+    get:
+      summary: List SPU/SKU catalog with live available/locked/sold inventory
+      responses:
+        '200': { description: SKU inventory list }
+  /api/orders:
+    get:
+      summary: List trade orders with live FSM status
+      responses:
+        '200': { description: Order list }
+    post:
+      summary: Idempotent flash-sale order creation with atomic stock lock
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string }
+        - name: X-Buyer-Id
+          in: header
+          required: false
+          schema: { type: string }
+      responses:
+        '201': { description: Order created in PENDING_PAY }
+        '409': { description: OUT_OF_STOCK / LIMIT_EXCEEDED / IDEMPOTENCY_CONFLICT }
+  /api/orders/sweep-expired:
+    post:
+      summary: Sweep expired PENDING_PAY orders to CLOSED_TIMEOUT and release locked stock
+      responses:
+        '200': { description: Closed order IDs and restored stock }
+  /api/payments/callback:
+    post:
+      summary: HMAC-SHA256 verified idempotent payment gateway callback
+      parameters:
+        - name: X-Pay-Signature
+          in: header
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Payment applied or idempotently ignored }
+        '401': { description: INVALID_SIGNATURE }
+  /api/reconcile/run:
+    post:
+      summary: Reconcile third-party payment channel statement against local ledger
+      responses:
+        '200': { description: Matched count, diffs, and optional auto-healed count }
+  /api/stress/flash-sale:
+    post:
+      summary: Execute deterministic 50-concurrency flash-sale stress proof
+      responses:
+        '200': { description: Zero-oversell proof metrics }

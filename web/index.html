@@ -1,2 +1,90 @@
-<!-- TODO_STARTER_PLACEHOLDER -->
-<!doctype html><html lang="zh-CN"><body>TODO</body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MallPulse · 高并发电商交易与对账中台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">MALL</span>
+        <div>
+          <h1>MallPulse 交易中台</h1>
+          <p>SKU 原子防超卖 · 订单延迟关单 · 支付 HMAC 对账</p>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="视图切换">
+        <button type="button" class="tab active" data-view="store">秒杀商城与下单台</button>
+        <button type="button" class="tab" data-view="orders">订单状态机与超时关单</button>
+        <button type="button" class="tab" data-view="reconcile">支付回调与日终对账</button>
+      </nav>
+      <div class="topbar-meta">
+        <label class="buyer-box">买家
+          <select id="buyer-select">
+            <option value="buyer-alice">Alice (VIP)</option>
+            <option value="buyer-bob">Bob (普通)</option>
+          </select>
+        </label>
+        <span id="invariant-badge" class="pill-ok">库存守恒 100%</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <section id="view-store" class="view-panel">
+        <div class="hero-strip">
+          <div>
+            <h2>限时秒杀 SKU 实时库存看板</h2>
+            <p>所有下单请求自动携带 Idempotency-Key，严格执行每人限购与 available + locked + sold = initial 守恒约束。</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="btn-stress" class="btn-primary">50 并发抢购 10 件压测</button>
+            <button type="button" id="btn-reset" class="btn-ghost">重置演示数据</button>
+          </div>
+        </div>
+        <div id="stress-result" class="stress-box hidden"></div>
+        <div id="sku-grid" class="sku-grid"></div>
+      </section>
+
+      <section id="view-orders" class="view-panel hidden">
+        <div class="hero-strip">
+          <div>
+            <h2>订单有限状态机与 15 分钟延迟关单</h2>
+            <p>待支付订单超时后由扫单任务原子释放 locked 库存回 available；支付回调按 channelTxId 幂等防重入账。</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="btn-sweep" class="btn-warn">推进时钟 +15min 并触发超时关单</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="order-table">
+            <thead>
+              <tr><th>订单号</th><th>买家</th><th>商品规格</th><th>金额</th><th>状态</th><th>操作</th></tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-reconcile" class="view-panel hidden">
+        <div class="hero-strip">
+          <div>
+            <h2>支付回调防伪造与日终渠道对账</h2>
+            <p>支持演练伪造签名 401 拦截、发现渠道已扣款本地掉单（MISSING_LOCAL_PAID）并一键自动补单平账。</p>
+          </div>
+          <div class="hero-actions">
+            <button type="button" id="btn-forged-sig" class="btn-danger">演练伪造签名回调 (401)</button>
+            <button type="button" id="btn-reconcile-check" class="btn-primary">运行日终对账（含掉单模拟）</button>
+            <button type="button" id="btn-reconcile-heal" class="btn-ok">一键自动补单平账</button>
+          </div>
+        </div>
+        <div id="reconcile-panel" class="reconcile-panel"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

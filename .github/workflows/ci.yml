@@ -1,0 +1,20 @@
+name: MallPulse Production CI Gate
+
+on:
+  push:
+    branches: [main, solution]
+  pull_request:
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Run 50-concurrency & security tests
+        run: node --test tests/commerce-stress-reconcile.test.mjs
+      - name: Run 12-scenario payment reconciliation eval gate
+        run: node eval/run-eval.mjs
+      - name: Verify production Docker image builds cleanly
+        run: docker build -t mallpulse-commerce:ci .

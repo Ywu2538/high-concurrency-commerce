@@ -1,1 +1,59 @@
-/* TODO_STARTER_PLACEHOLDER */
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --ok: #059669;
+  --warn: #d97706;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-badge { background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; font-weight: 800; font-size: 12px; padding: 6px 8px; border-radius: 10px; }
+.brand h1 { margin: 0; font-size: 16px; }
+.brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.tabs { display: flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+.tab { border: 0; background: transparent; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.tab.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.topbar-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+.buyer-box select { margin-left: 4px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border); }
+.pill-ok { background: #ecfdf5; color: var(--ok); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+.container { max-width: 1180px; margin: 20px auto; padding: 0 18px 40px; }
+.hidden { display: none !important; }
+.toast { margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; font-size: 13px; }
+.hero-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; margin-bottom: 16px; }
+.hero-strip h2 { margin: 0 0 4px; font-size: 16px; }
+.hero-strip p { margin: 0; font-size: 13px; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font-family: inherit; }
+.btn-primary, .btn-ok, .btn-warn, .btn-danger, .btn-ghost { border: 0; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-ok { background: var(--ok); color: #fff; }
+.btn-warn { background: var(--warn); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-ghost { background: #f1f5f9; color: var(--text); }
+.stress-box, .reconcile-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 16px; font-size: 13px; }
+.sku-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.sku-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sku-price { font-size: 20px; font-weight: 800; color: var(--danger); }
+.stock-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: #e2e8f0; }
+.seg-avail { background: #10b981; }
+.seg-lock { background: #f59e0b; }
+.seg-sold { background: #3b82f6; }
+.stock-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; }
+.order-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.order-table th, .order-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+.order-table th { background: #f8fafc; font-weight: 600; color: var(--muted); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.badge-PENDING_PAY { background: #fef3c7; color: #b45309; }
+.badge-PAID { background: #d1fae5; color: #047857; }
+.badge-CLOSED_TIMEOUT { background: #e2e8f0; color: #475569; }
+@media (max-width: 720px) {
+  .topbar { padding: 12px 14px; }
+  .tabs { width: 100%; overflow-x: auto; }
+}
